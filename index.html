@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>芙莉蓮年齡計算</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:"Noto Sans TC", sans-serif;
+
+    /* 背景圖片 */
+    background-image:
+    linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)),
+    url("https://upload.wikimedia.org/wikipedia/zh/6/6b/Frierencharacter.png");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+}
+
+.card{
+    background:rgba(255,255,255,0.85);
+    backdrop-filter:blur(10px);
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    text-align:center;
+    width:320px;
+}
+
+h1{
+    color:#4a5c4a;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    font-size:16px;
+    margin-bottom:15px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:10px;
+    background:#7aa37a;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+button:hover{
+    background:#6a926a;
+    box-shadow:0 0 15px rgba(122,163,122,.6);
+}
+
+.result{
+    margin-top:20px;
+    font-size:18px;
+    color:#333;
+}
+
+.magic{
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-5px)}
+    100%{transform:translateY(0)}
+}
+
+@media(max-width:480px){
+    .card{
+        width:90%;
+        padding:20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card magic">
+    <h1>芙莉蓮年齡計算</h1>
+
+    <input type="number" id="humanAge" placeholder="請輸入人類年齡">
+
+    <button onclick="calculate()">計算芙莉蓮年紀</button>
+
+    <div class="result" id="result"></div>
+</div>
+
+<script>
+function calculate(){
+    const age = document.getElementById("humanAge").value;
+
+    if(age === ""){
+        document.getElementById("result").innerHTML = "請輸入年齡";
+        return;
+    }
+
+    const frierenAge = 500 + (age * 10);
+
+    document.getElementById("result").innerHTML =
+        `對芙莉蓮來說，這只是短暫的一瞬…<br>
+         芙莉蓮年紀：約 ${frierenAge} 歲`;
+}
+</script>
+
+</body>
+</html>
